@@ -156,4 +156,20 @@ public class ManajemenStok {
             System.out.println("Error: " + e.getMessage());
         }
     }
+    private static void cariBarang(ArrayList<Barang> daftarBarang, Scanner scanner) {
+        System.out.print("Masukkan nama barang yang dicari: ");
+        String keyword = scanner.nextLine();
+        boolean ditemukan = false;
+
+        for (Barang barang : daftarBarang) {
+            if (barang.getNama().equalsIgnoreCase(keyword)) {
+                System.out.println("Barang ditemukan: " + barang.getNama() + " (Stok: " + barang.getStok() + ")");
+                ditemukan = true;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Barang dengan nama '" + keyword + "' tidak ditemukan.");
+        }
+    }
 }
